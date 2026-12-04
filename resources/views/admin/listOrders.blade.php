@@ -11,7 +11,7 @@
             <img src="/logo/logo.png" width="60" height="60">
         </div>
         <div style="width:100%;float: right;padding: 15px;font-family: 'B Nazanin';text-align: center">
-            <p style="line-height: 5px;font-weight: bolder;font-size: 20px">لوازم یدکی اصلی</p>
+            <p style="line-height: 5px;font-weight: bolder;font-size: 20px">لوازم یدکی غرب یدک</p>
             <p style="line-height: 10px;color: #444444">لیست اقلام خریداری شده</p>
         </div>
     </div>
