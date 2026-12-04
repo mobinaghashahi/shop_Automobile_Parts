@@ -13,6 +13,21 @@
                     <span>واتس‌اپ: <bdi dir="ltr">09129231997</bdi></span>
                 </a>
             </p>
+            <p>
+                <a href="https://ble.ir/YOUR_USERNAME"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: white;">
+
+                    <img src="/logo/bale.png"
+                         alt="بله"
+                         width="22"
+                         height="22"
+                         style="flex-shrink: 0; object-fit: contain;">
+
+                    <span>بله: <bdi dir="ltr">09129231997</bdi></span>
+                </a>
+            </p>
             <p>آدرس:<br>آذربایجان غربی، تکاب بلوار نسرین‌پور، روبه روی دانشگاه پیام نور، خیابان شهيد قاضیان، یدکی غرب</p>
         </div>
     </div>

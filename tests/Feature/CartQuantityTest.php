@@ -128,6 +128,50 @@ class CartQuantityTest extends TestCase
             ->assertSee('data-cart-total', false);
     }
 
+    public function test_product_details_selects_additional_quantity_without_updating_the_cart(): void
+    {
+        $response = $this->get('/productDetails/'.$this->firstProduct->id)
+            ->assertOk()->assertSessionHas('products.'.$this->firstProduct->id, 2);
+        $document = new \DOMDocument();
+        $previous = libxml_use_internal_errors(true);
+        $document->loadHTML($response->getContent());
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+        $xpath = new \DOMXPath($document);
+        $input = $xpath->query('//input[@data-product-count]')->item(0);
+        $this->assertSame('1', $input->getAttribute('value'));
+        $this->assertSame('8', $input->getAttribute('max'));
+        $this->assertSame('count', $input->getAttribute('name'));
+        $this->assertSame(2, $xpath->query('//button[@data-product-step and @type="button"]')->length);
+        $this->assertSame('/cart/addToCart', $xpath->query('//input[@data-product-count]/ancestor::form')->item(0)->getAttribute('action'));
+    }
+
+    public function test_product_details_disables_purchase_when_all_stock_is_already_in_the_cart(): void
+    {
+        $this->withSession(['products' => [$this->firstProduct->id => 10]])
+            ->get('/productDetails/'.$this->firstProduct->id)
+            ->assertOk()
+            ->assertSee('data-max-quantity="0"', false)
+            ->assertSee('تمام موجودی این محصول در سبد شماست.')
+            ->assertSee('موجودی در سبد خرید')
+            ->assertSessionHas('products.'.$this->firstProduct->id, 10);
+    }
+
+    public function test_purchasing_adds_the_selected_quantity_to_the_quantity_already_in_the_cart(): void
+    {
+        $this->post('/cart/addToCart', ['id' => $this->firstProduct->id, 'count' => 3])
+            ->assertRedirect('/productDetails/'.$this->firstProduct->id)
+            ->assertSessionHas('products.'.$this->firstProduct->id, 5)
+            ->assertSessionHas('products.'.$this->secondProduct->id, 3);
+    }
+
+    public function test_purchase_cannot_exceed_stock_after_counting_items_already_in_the_cart(): void
+    {
+        $this->postJson('/cart/addToCart', ['id' => $this->firstProduct->id, 'count' => 9])
+            ->assertUnprocessable()->assertJsonValidationErrors('count')
+            ->assertSessionHas('products.'.$this->firstProduct->id, 2);
+    }
+
     private function product(string $name, int $price): Product
     {
         return Product::forceCreate([
