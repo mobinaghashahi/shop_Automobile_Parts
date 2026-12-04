@@ -154,7 +154,7 @@ class admin extends Controller
                 $file->move($destination, $imageName);
                 $firstProductSaveId = Product::all()->last()->id;
             } else if ($index != 1) {
-                copy('products/' . $firstProductSaveId . '/'.$imageName, $destination . '/1.png');
+                copy('products/' . $firstProductSaveId . '/'.$imageName, $destination . '/'.$imageName);
             }
             $index++;
         }
